@@ -1,0 +1,28 @@
+# UnmaskAI model registry
+# Swap model name/version here without touching pipeline code.
+# `type` marks what's actually running so the API never overstates itself:
+#   pretrained | fine_tuned | heuristic | mock
+image:
+  name: "image_forensic_baseline"
+  version: "0.1.0-phase1"
+  type: "mock"
+video:
+  name: "video_forensic_baseline"
+  version: "0.1.0-phase1"
+  type: "mock"
+audio:
+  name: "audio_forensic_baseline"
+  version: "0.1.0-phase1"
+  type: "mock"
+fusion:
+  name: "multimodal_fusion"
+  version: "0.1.0-phase1"
+  type: "heuristic"
+  weights:
+    visual: 0.35
+    temporal: 0.25
+    audio: 0.25
+    sync: 0.15
+  thresholds:
+    likely_real_max: 0.30
+    suspicious_max: 0.70

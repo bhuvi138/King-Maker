@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/components/Badges.tsx","./src/components/FrameTimeline.tsx","./src/components/Nav.tsx","./src/components/ScoreGauge.tsx","./src/components/StageTracker.tsx","./src/components/UploadZone.tsx","./src/pages/Analysis.tsx","./src/pages/Home.tsx","./src/pages/Results.tsx","./src/services/api.ts","./src/types/index.ts"],"version":"5.9.3"}

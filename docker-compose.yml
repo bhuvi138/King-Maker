@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: ../docker/backend.Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:///./unmaskai.db
+      - FRONTEND_ORIGIN=http://localhost:5173
+      - UPLOAD_DIR=./tmp_uploads
+      - MAX_UPLOAD_MB=250
+      - FILE_RETENTION_MINUTES=60
+      - RATE_LIMIT=20/minute
+    volumes:
+      - backend_data:/app
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+  # Uncomment to run Postgres instead of SQLite, then set
+  # DATABASE_URL=postgresql+asyncpg://unmaskai:unmaskai@postgres:5432/unmaskai on `backend`.
+  # postgres:
+  #   image: postgres:16-alpine
+  #   environment:
+  #     - POSTGRES_USER=unmaskai
+  #     - POSTGRES_PASSWORD=unmaskai
+  #     - POSTGRES_DB=unmaskai
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  backend_data:
+  # postgres_data:
